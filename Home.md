@@ -115,10 +115,12 @@ One can insert a block of text by using a pipe.
 
 If you want to insert variables in that block of text, you can use mustaches:
 
+```slim
 | Hello {{ name }},
   I can also insert a variable
   That is not escaped by html-entities
   Like so: {! variable !}.
+```
 
 ## Conditionals
 
