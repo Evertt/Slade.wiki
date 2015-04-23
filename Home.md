@@ -1,6 +1,6 @@
 # Syntax
 
-Here's a summary of the syntax of Slade. This syntax can still, because I'm not quite sure yet if this is the best and easiest syntax I can think of.
+Here's a summary of the syntax of Slade. This syntax can still change, because I'm not quite sure yet if this is the best and easiest syntax I can think of.
 
 ## Tags
 
@@ -93,4 +93,90 @@ p == article.body
 
 Notice how the title was encoded with html-entities (because it was prefixed with only 1 `=` sign) and the body was inserted unencoded (because it was prefixed with 2 `=` signs).
 
+Finally, you can also execute functions this way.
+
+```slim
+= str_repeat(user.signature, 5)
+```
+
+## Text
+
+One can insert a block of text by using a pipe.
+
+```slim
+| You can use a pipe
+| On every new line.
+
+| Or you can only
+  use one single pipe
+  as long as you indent
+  the text, like I'm doing here.
+```
+
+If you want to insert variables in that block of text, you can use mustaches:
+
+| Hello {{ name }},
+  I can also insert a variable
+  That is not escaped by html-entities
+  Like so: {! variable !}.
+
+## Conditionals
+
+If you want a certain block of content to appear or disappear depending on the content of a variable, you can use a question-mark or an exclamation-mark. The exclamation mark is an inverted conditional.
+
+```slim
+? messages
+  p You have messages.
+
+! messages
+  p You have no messages.
+```
+
+You can also use more complicated conditional statements like so:
+
+```slim
+! variable && (number > 5 || role != 'administrator')
+```
+
+Which basically is equal to:
+
+```php
+if ( ! ( isTruthy($variable) && ($number > 5 || $role != 'administrator') ) )
+```
+
+## Foreach
+
+If you want a certain block to be repeated for every item in an iterable, then you can do this:
+
+```slim
+ul
+  > people
+    li = person.name
+```
+
+Slade automatically converts the variable name from plural to singular. If it doesn't know a singular version of the word, it will use the same one. So like this:
+
+```slim
+ul
+  > rain
+    li = rain.size
+```
+
+You can also choose your own variable name, like so:
+
+```slim
+ul
+  > rain > droplet
+    li = droplet.size
+```
+
+Or if you want, you can choose to not have a variable name for the individual item:
+
+```slim
+ul
+  > rain >
+    li = size
+```
+  
+  
 To be continued...
