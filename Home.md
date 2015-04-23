@@ -124,7 +124,7 @@ If you want to insert variables in that block of text, you can use mustaches:
 
 ## Conditionals
 
-If you want a certain block of content to appear or disappear depending on the content of a variable, you can use a question-mark or an exclamation-mark. The exclamation mark is an inverted conditional.
+If you want a certain block of content to appear or not appear depending on the content of a variable, you can use a question-mark or an exclamation-mark. The exclamation mark is an inverted conditional.
 
 ```slim
 ? messages
