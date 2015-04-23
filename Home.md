@@ -140,7 +140,7 @@ You can also use more complicated conditional statements like so:
 ! variable && (number > 5 || role != 'administrator')
 ```
 
-Which basically is equal to:
+Which basically is equivalent to:
 
 ```php
 if ( ! ( isTruthy($variable) && ($number > 5 || $role != 'administrator') ) )
