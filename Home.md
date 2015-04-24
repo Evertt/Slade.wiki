@@ -137,10 +137,22 @@ If you want a certain block of content to appear or not appear depending on the 
 You can also use more complicated conditional statements like so:
 
 ```slim
+? !var || (number < 6 && role == 'administrator')
+```
+
+Which is equivalent to:
+
+```php
+if ( !isTruthy($var) || ($number < 6 && $role == 'administrator') )
+```
+
+or
+
+```slim
 ! variable && (number > 5 || role != 'administrator')
 ```
 
-Which basically is equivalent to:
+Which is equivalent to:
 
 ```php
 if ( ! ( isTruthy($variable) && ($number > 5 || $role != 'administrator') ) )
