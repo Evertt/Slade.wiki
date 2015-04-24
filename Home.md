@@ -16,7 +16,7 @@ Then it will compile to:
 <div></div>
 ```
 
-Slade actually assumes that any line beginning with a lower-cased word, represents and html tag. So you could use that to also generate custom elements like so:
+Slade actually assumes that any line beginning with a lower-cased word, represents an html tag. So you could use that to also generate custom elements like so:
 
 ```slim
 my-component
