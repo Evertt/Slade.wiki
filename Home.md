@@ -72,7 +72,7 @@ meta author=username
 If the view was passed data that looks like `['username' => 'Evert']` then the html would be:
 
 ```html
-meta author="Evert"
+<meta author="Evert">
 ```
 
 You can also access data that's nested somehow. So `user.username` will either look for a nested array that looks like `['user' => ['username' => 'Evert']]` or it will try if the `user` key happens to contain an object that has a publicly accessible property called `username`.
