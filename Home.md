@@ -4,7 +4,7 @@ Here's a summary of the syntax of Slade. This syntax can still change, because I
 
 ## Tags
 
-If you want to let Slade generate an html tag, simple write the name of the tag lower cased. So if index.slade looks like this:
+If you want to let Slade generate an html tag, simple write the name of the tag lower cased. So if index.slade.php looks like this:
 
 ```slim
 div
@@ -28,7 +28,7 @@ Which translates to
 <my-component></my-component>
 ```
 
-And Slade is also aware of self-closing tags of course, so `meta` converts to `<meta>`.  
+And Slade is also aware of self-closing tags of course, so `meta` converts to `<meta />`.  
 Now I assume you might also want to add an id, some classes, other attributes and some inner text, don't you? That's easy:
 
 ```slim
@@ -63,10 +63,10 @@ Turns into
 
 ## Variables
 
-Variables can be put in many places in many different ways. Say you want to use a variable for an attribute of an html tag, you can do it by omitting the quotation signs:
+Variables can be put in many places in many different ways. Say you want to use a variable for an attribute of an html tag, you can do it like this:
 
 ```slim
-meta author=username
+meta author=$username
 ```
 
 If the view was passed data that looks like `['username' => 'Evert']` then the html would be:
@@ -75,14 +75,12 @@ If the view was passed data that looks like `['username' => 'Evert']` then the h
 <meta author="Evert">
 ```
 
-You can also access data that's nested somehow. So `user.username` will either look for a nested array that looks like `['user' => ['username' => 'Evert']]` or it will try if the `user` key happens to contain an object that has a publicly accessible property called `username`.
-
 If you want to insert variables as the text content of a tag, you can do it like this:
 
 ```slim
-h1 = article.title
+h1 = $article->title
 
-p == article.body
+p == $article->body
 ```
 
 ```html
@@ -96,7 +94,7 @@ Notice how the title was encoded with html-entities (because it was prefixed wit
 Finally, you can also execute functions this way.
 
 ```slim
-= str_repeat(user.signature, 5)
+= str_repeat($user->signature, 5)
 ```
 
 ## Text
@@ -113,13 +111,10 @@ One can insert a block of text by using a pipe.
   the text, like I'm doing here.
 ```
 
-If you want to insert variables in that block of text, you can use mustaches:
+If you want to insert variables in that block of text, you have several options:
 
 ```slim
-| Hello {{ name }},
-  I can also insert a variable
-  That is not escaped by html-entities
-  Like so: {! variable !}.
+| Hello $name, I heard you like {$animals[0]} and ${animals[1]}
 ```
 
 ## Conditionals
@@ -127,35 +122,35 @@ If you want to insert variables in that block of text, you can use mustaches:
 If you want a certain block of content to appear or not appear depending on the content of a variable, you can use a question-mark or an exclamation-mark. The exclamation mark is an inverted conditional.
 
 ```slim
-? messages
+? $messages
   p You have messages.
 
-! messages
+! $messages
   p You have no messages.
 ```
 
 You can also use more complicated conditional statements like so:
 
 ```slim
-? !var || (number < 6 && role == 'administrator')
+? !$var || ($number < 6 && $role == 'administrator')
 ```
 
 Which is equivalent to:
 
 ```php
-if ( !isTruthy($var) || ($number < 6 && $role == 'administrator') )
+if ( !$var || ($number < 6 && $role == 'administrator') ):
 ```
 
 or
 
 ```slim
-! variable && (number > 5 || role != 'administrator')
+! $var && ($number > 5 || $role != 'administrator')
 ```
 
 Which is equivalent to:
 
 ```php
-if ( ! ( isTruthy($variable) && ($number > 5 || $role != 'administrator') ) )
+if ( ! ( $var && ($number > 5 || $role != 'administrator') ) ):
 ```
 
 ## Foreach
@@ -164,33 +159,24 @@ If you want a certain block to be repeated for every item in an iterable, then y
 
 ```slim
 ul
-  > people
-    li = person.name
+  > $people
+    li = $person->name
 ```
 
-Slade automatically converts the variable name from plural to singular. If it doesn't know a singular version of the word, it will use the same one. So like this:
+Slade automatically converts the variable name from plural to singular. If it doesn't know a singular version of the word, it will use the variable $item.
 
 ```slim
 ul
-  > rain
-    li = rain.size
+  > $rain
+    li = $item->size
 ```
 
 You can also choose your own variable name, like so:
 
 ```slim
 ul
-  > rain > droplet
-    li = droplet.size
+  > $rain > $droplet
+    li = $droplet->size
 ```
-
-Or if you want, you can choose to not have a variable name for the individual item:
-
-```slim
-ul
-  > rain >
-    li = size
-```
-  
   
 To be continued...
